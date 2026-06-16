@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>App Store · WeBine</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px 12px 40px;
+        }
+
+        .store-container {
+            max-width: 420px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        /* ---------- HEADER ---------- */
+        .store-header {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            padding: 20px 24px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+
+        .store-header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .store-header h1 i {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .store-header .header-actions {
+            display: flex;
+            gap: 16px;
+            font-size: 18px;
+        }
+
+        .store-header .header-actions i {
+            cursor: pointer;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .store-header .header-actions i:hover {
+            opacity: 1;
+        }
+
+        /* ---------- APP HERO ---------- */
+        .app-hero {
+            padding: 24px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid #f0f2f5;
+            transition: all 0.25s ease;
+        }
+
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #fff;
+            box-shadow: 0 12px 32px rgba(11, 59, 92, 0.35);
+            margin-bottom: 14px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .app-icon:hover {
+            transform: scale(1.02);
+        }
+
+        .app-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.5px;
+        }
+
+        .app-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .app-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #f59e0b;
+        }
+
+        .app-rating span {
+            color: #64748b;
+            font-weight: 400;
+            margin-left: 2px;
+        }
+
+        .app-rating .stars {
+            letter-spacing: 1px;
+        }
+
+        /* ---------- DOWNLOAD BUTTON ---------- */
+        .download-section {
+            padding: 16px 24px 20px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 16px 0;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0b3b5c, #1e7e8c);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 20px rgba(11, 59, 92, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn i {
+            font-size: 20px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(11, 59, 92, 0.45);
+        }
+
+        .download-btn:active {
+            transform: scale(0.97);
+        }
+
+        .download-btn .btn-text {
+            transition: opacity 0.2s ease;
+        }
+
+        .download-btn .spinner {
+            display: none;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        .download-btn.loading .btn-text {
+            opacity: 0.7;
+        }
+
+        .download-btn.loading .spinner {
+            display: inline-block;
+        }
+
+        .download-btn.success {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.40);
+        }
+
+        .download-btn.success i {
+            animation: pop 0.4s ease;
+        }
+
+        .download-progress {
+            margin-top: 12px;
+            height: 4px;
+            background: #e9ecf0;
+            border-radius: 4px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .download-progress.active {
+            opacity: 1;
+        }
+
+        .download-progress .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0b3b5c, #1e7e8c);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* ---------- APP INFO ---------- */
+        .app-info {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f2f5;
+            transition: all 0.25s ease;
+        }
+
+        .app-info h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .app-info p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        /* ---------- FEATURES ---------- */
+        .features {
+            padding: 16px 24px 20px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .features h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            padding: 12px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e293b;
+            transition: background 0.2s;
+        }
+
+        .feature-item i {
+            font-size: 18px;
+            color: #1e7e8c;
+            width: 24px;
+            text-align: center;
+        }
+
+        .feature-item:hover {
+            background: #f1f4f9;
+        }
+
+        /* ---------- RELATED APPS ---------- */
+        .related-apps {
+            padding: 16px 24px 20px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .related-apps .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .related-apps .section-header h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .related-apps .section-header a {
+            font-size: 13px;
+            color: #1e7e8c;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .related-scroll {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .related-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .related-scroll::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+
+        .related-card {
+            flex: 0 0 120px;
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 14px 10px 12px;
+            text-align: center;
+            scroll-snap-align: start;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 2px solid transparent;
+        }
+
+        .related-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .related-card.active {
+            border-color: #1e7e8c;
+            background: #f0f7f9;
+        }
+
+        .related-card .r-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .related-card .r-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .related-card .r-rating {
+            font-size: 11px;
+            color: #f59e0b;
+            margin-top: 2px;
+        }
+
+        .related-card .r-rating span {
+            color: #94a3b8;
+        }
+
+        /* ---------- REVIEW FORM ---------- */
+        .review-section {
+            padding: 20px 24px 24px;
+        }
+
+        .review-section h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .review-section .sub {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 14px;
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-form .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .review-form .form-row>* {
+            flex: 1;
+        }
+
+        .review-form input,
+        .review-form textarea,
+        .review-form select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #fafbfc;
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+            color: #1e293b;
+        }
+
+        .review-form input:focus,
+        .review-form textarea:focus,
+        .review-form select:focus {
+            border-color: #1e7e8c;
+            box-shadow: 0 0 0 4px rgba(30, 126, 140, 0.15);
+            background: #fff;
+        }
+
+        .review-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .review-form .rating-select {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 0;
+        }
+
+        .review-form .rating-select label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+            margin-right: 6px;
+        }
+
+        .review-form .rating-select select {
+            width: auto;
+            padding: 8px 14px;
+            background: #fafbfc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .review-form .submit-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0b3b5c, #1e7e8c);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(11, 59, 92, 0.30);
+            margin-top: 4px;
+        }
+
+        .review-form .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(11, 59, 92, 0.40);
+        }
+
+        .review-form .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        .review-form .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-feedback {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background: #e6f9f1;
+            color: #0b7e5e;
+            border: 1px solid #b2dfd0;
+        }
+
+        .form-feedback.error {
+            display: block;
+            background: #fde8e8;
+            color: #b33636;
+            border: 1px solid #f5c2c2;
+        }
+
+        /* ---------- ANIMATIONS ---------- */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-slide {
+            animation: fadeSlide 0.3s ease forwards;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 460px) {
+            .store-container {
+                border-radius: 24px;
+            }
+
+            .app-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 38px;
+                border-radius: 20px;
+            }
+
+            .app-name {
+                font-size: 22px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .feature-item {
+                font-size: 12px;
+                padding: 10px 10px;
+            }
+
+            .related-card {
+                flex: 0 0 100px;
+                padding: 10px 8px;
+            }
+
+            .related-card .r-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 20px;
+            }
+
+            .review-form .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .download-btn {
+                font-size: 16px;
+                padding: 14px 0;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .store-header h1 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="store-container">
+
+        <!-- HEADER -->
+        <header class="store-header">
+            <h1><i class="fas fa-apple"></i> App Store</h1>
+            <div class="header-actions">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <!-- APP HERO (dynamic) -->
+        <section class="app-hero" id="appHero">
+            <div class="app-icon" id="appIcon" style="background: linear-gradient(145deg, #0b3b5c, #1e7e8c);">
+                <i class="fas fa-wifi" id="appIconImg"></i>
+            </div>
+            <h2 class="app-name" id="appName">WeBine</h2>
+            <p class="app-subtitle" id="appSubtitle">by <strong>WeBine Labs</strong> · Social &amp; Networking</p>
+            <div class="app-rating">
+                <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                <span id="ratingCount">4.8 <span style="color:#94a3b8;font-weight:400;">(9.2K reviews)</span></span>
+            </div>
+        </section>
+
+        <!-- DOWNLOAD -->
+        <section class="download-section">
+            <button class="download-btn" id="downloadBtn">
+                <span class="spinner"></span>
+                <i class="fas fa-cloud-download-alt"></i>
+                <span class="btn-text">Download App</span>
+            </button>
+            <div class="download-progress" id="progressWrapper">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <!-- DESCRIPTION (dynamic) -->
+        <section class="app-info" id="appInfo">
+            <h3><i class="fas fa-info-circle" style="color:#1e7e8c;margin-right:6px;"></i> Description</h3>
+            <p id="appDescription">
+                WeBine is the next‑gen social platform that connects you with people who share your vibe. 
+                Discover communities, share moments, and build your digital world — all in one intuitive app.
+                <br><br>
+                With real‑time messaging, curated feeds, and powerful privacy controls, WeBine makes every connection meaningful.
+            </p>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+            <h3><i class="fas fa-star" style="color:#f59e0b;margin-right:6px;"></i> Key Features</h3>
+            <div class="features-grid">
+                <div class="feature-item"><i class="fas fa-comments"></i> Instant Messaging</div>
+                <div class="feature-item"><i class="fas fa-globe"></i> Global Communities</div>
+                <div class="feature-item"><i class="fas fa-rss"></i> Curated Feed</div>
+                <div class="feature-item"><i class="fas fa-shield-alt"></i> Privacy First</div>
+                <div class="feature-item"><i class="fas fa-video"></i> Live Rooms</div>
+                <div class="feature-item"><i class="fas fa-user-friends"></i> Smart Connect</div>
+            </div>
+        </section>
+
+        <!-- RELATED APPS (dynamic strip) -->
+        <section class="related-apps">
+            <div class="section-header">
+                <h3><i class="fas fa-th-large" style="color:#1e7e8c;margin-right:6px;"></i> Related Apps</h3>
+                <a href="#" id="seeAllLink">See All</a>
+            </div>
+            <div class="related-scroll" id="relatedScroll">
+                <!-- Apps will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- REVIEW FORM -->
+        <section class="review-section">
+            <h3><i class="fas fa-pen" style="color:#1e7e8c;margin-right:6px;"></i> Leave a Review</h3>
+            <p class="sub">Share your feedback — we'd love to hear from you!</p>
+
+            <form class="review-form" id="reviewForm">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Your name" required />
+                    <input type="email" name="email" placeholder="Your email" required />
+                </div>
+
+                <div class="rating-select">
+                    <label for="ratingSelect"><i class="fas fa-star" style="color:#f59e0b;"></i> Rating:</label>
+                    <select name="rating" id="ratingSelect">
+                        <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                        <option value="4">⭐⭐⭐⭐ 4</option>
+                        <option value="3">⭐⭐⭐ 3</option>
+                        <option value="2">⭐⭐ 2</option>
+                        <option value="1">⭐ 1</option>
+                    </select>
+                </div>
+
+                <textarea name="message" placeholder="Write your review…" required></textarea>
+
+                <button type="submit" class="submit-btn" id="submitReviewBtn">
+                    <i class="fas fa-paper-plane" style="margin-right:8px;"></i> Submit Review
+                </button>
+            </form>
+
+            <div class="form-feedback" id="formFeedback"></div>
+        </section>
+
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA: All apps (main + related)
+        // ============================================================
+        const appsData = {
+            webine: {
+                id: 'webine',
+                name: 'WeBine',
+                icon: 'fa-wifi',
+                gradient: 'linear-gradient(145deg, #0b3b5c, #1e7e8c)',
+                subtitle: 'by <strong>WeBine Labs</strong> · Social & Networking',
+                rating: '4.8 <span style="color:#94a3b8;font-weight:400;">(9.2K reviews)</span>',
+                description: `WeBine is the next‑gen social platform that connects you with people who share your vibe. 
+                    Discover communities, share moments, and build your digital world — all in one intuitive app.
+                    <br><br>
+                    With real‑time messaging, curated feeds, and powerful privacy controls, WeBine makes every connection meaningful.`,
+                downloadLink: 'https://www.appcreator24.com/app814705-24jpuf',
+                features: ['Instant Messaging', 'Global Communities', 'Curated Feed', 'Privacy First', 'Live Rooms', 'Smart Connect']
+            },
+            directpayplus: {
+                id: 'directpayplus',
+                name: 'DirectPay+',
+                icon: 'fa-wallet',
+                gradient: 'linear-gradient(145deg, #f093fb, #f5576c)',
+                subtitle: 'by <strong>DirectPay</strong> · Finance',
+                rating: '4.7 <span style="color:#94a3b8;font-weight:400;">(8.2K reviews)</span>',
+                description: `DirectPay+ is the leading app for making direct payments in Sierra Leone. 
+                    Fast, secure, and reliable — send and receive money instantly with just a few taps.
+                    <br><br>
+                    Perfect for everyday transactions, business payments, and peer-to-peer transfers.`,
+                downloadLink: 'https://www.appcreator24.com/app4066434-hmkuo4',
+                features: ['Instant Payments', 'Secure Transfers', 'QR Code Pay', 'Transaction History', 'Low Fees', '24/7 Support']
+            },
+            directpayminus: {
+                id: 'directpayminus',
+                name: 'DirectPay-',
+                icon: 'fa-credit-card',
+                gradient: 'linear-gradient(145deg, #4facfe, #00f2fe)',
+                subtitle: 'by <strong>DirectPay</strong> · Finance',
+                rating: '4.9 <span style="color:#94a3b8;font-weight:400;">(6.1K reviews)</span>',
+                description: `Send money and make payments across all mobile money providers in Sierra Leone with DirectPay-.
+                    Seamlessly connect with Orange Money, AfriCell, and more.
+                    <br><br>
+                    Enjoy zero hidden fees, instant confirmations, and a user-friendly interface.`,
+                downloadLink: 'https://www.appcreator24.com/app4072443-4tfm3x',
+                features: ['Cross-Provider', 'Mobile Money', 'Zero Hidden Fees', 'Instant Confirmations', 'Simple UI', 'Secure']
+            },
+            afripay: {
+                id: 'afripay',
+                name: 'AfriPay',
+                icon: 'fa-coins',
+                gradient: 'linear-gradient(145deg, #43e97b, #38f9d7)',
+                subtitle: 'by <strong>AfriPay</strong> · Finance',
+                rating: '4.6 <span style="color:#94a3b8;font-weight:400;">(4.9K reviews)</span>',
+                description: `AfriPay SL is an application made to facilitate money transfer and payment across Africa.
+                    Currently being rolled out — stay tuned for the full launch.
+                    <br><br>
+                    The app is not yet available. Try again in a few minutes.`,
+                downloadLink: 'https://www.appcreator24.com/app4072553-4njyla',
+                features: ['Cross-Border', 'Multi-Currency', 'Low Cost', 'Fast Transfers', 'Africa-Wide', 'Coming Soon']
+            },
+            magiceraser: {
+                id: 'magiceraser',
+                name: 'Magic Eraser',
+                icon: 'fa-magic',
+                gradient: 'linear-gradient(145deg, #fa709a, #fee140)',
+                subtitle: 'by <strong>Magic Labs</strong> · Photography',
+                rating: '4.8 <span style="color:#94a3b8;font-weight:400;">(3.7K reviews)</span>',
+                description: `Magic Eraser is the ultimate photo editing tool for removing unwanted objects, people, or blemishes with a single tap.
+                    <br><br>
+                    Powered by AI, it delivers flawless results every time.`,
+                downloadLink: '#',
+                features: ['AI Eraser', 'Object Removal', 'Blemish Fix', 'Background Clean', 'One-Tap', 'High Quality']
+            },
+            pixelart: {
+                id: 'pixelart',
+                name: 'Pixel Art',
+                icon: 'fa-vector-square',
+                gradient: 'linear-gradient(145deg, #a18cd1, #fbc2eb)',
+                subtitle: 'by <strong>Pixel Studio</strong> · Design',
+                rating: '4.5 <span style="color:#94a3b8;font-weight:400;">(2.3K reviews)</span>',
+                description: `Pixel Art brings the joy of retro pixel art creation to your mobile device.
+                    Create stunning 8-bit artwork, animations, and sprites with an intuitive toolset.
+                    <br><br>
+                    Perfect for game designers, artists, and nostalgia lovers.`,
+                downloadLink: '#',
+                features: ['Pixel Editor', 'Animation', 'Palette Tools', 'Export', 'Layers', 'Templates']
+            }
+        };
+
+        // Ordered list for the strip (initial order: related apps, WeBine at the end)
+        const stripOrder = ['directpayplus', 'directpayminus', 'afripay', 'magiceraser', 'pixelart', 'webine'];
+
+        // ============================================================
+        // RENDER RELATED APPS STRIP
+        // ============================================================
+        const relatedScroll = document.getElementById('relatedScroll');
+
+        function renderStrip(activeId) {
+            relatedScroll.innerHTML = '';
+            stripOrder.forEach(id => {
+                const app = appsData[id];
+                const card = document.createElement('a');
+                card.className = 'related-card' + (id === activeId ? ' active' : '');
+                card.dataset.appId = id;
+                card.innerHTML = `
+                    <div class="r-icon" style="background:${app.gradient};"><i class="fas ${app.icon}"></i></div>
+                    <div class="r-name">${app.name}</div>
+                    <div class="r-rating"><i class="fas fa-star"></i> ${app.rating.split('<')[0].trim()}</div>
+                `;
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchMainApp(id);
+                });
+                relatedScroll.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // SWITCH MAIN APP
+        // ============================================================
+        let currentAppId = 'webine';
+        let downloadUrl = appsData.webine.downloadLink;
+
+        function switchMainApp(appId) {
+            const app = appsData[appId];
+            if (!app) return;
+
+            currentAppId = appId;
+            downloadUrl = app.downloadLink;
+
+            // Update hero
+            const icon = document.getElementById('appIcon');
+            icon.style.background = app.gradient;
+            document.getElementById('appIconImg').className = `fas ${app.icon}`;
+            document.getElementById('appName').textContent = app.name;
+            document.getElementById('appSubtitle').innerHTML = app.subtitle;
+            document.getElementById('ratingCount').innerHTML = app.rating;
+
+            // Update description
+            document.getElementById('appDescription').innerHTML = app.description;
+
+            // Update download button text
+            document.querySelector('.download-btn .btn-text').textContent = `Download ${app.name}`;
+
+            // Update features (optional but nice)
+            const featureItems = document.querySelectorAll('.feature-item');
+            const features = app.features || ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4', 'Feature 5', 'Feature 6'];
+            const icons = ['fa-comments', 'fa-globe', 'fa-rss', 'fa-shield-alt', 'fa-video', 'fa-user-friends'];
+            featureItems.forEach((el, idx) => {
+                if (idx < features.length) {
+                    el.innerHTML = `<i class="fas ${icons[idx % icons.length]}"></i> ${features[idx]}`;
+                }
+            });
+
+            // Update strip highlight
+            document.querySelectorAll('.related-card').forEach(card => {
+                card.classList.toggle('active', card.dataset.appId === appId);
+            });
+
+            // If switching to WeBine, ensure it's in the strip (it already is)
+            // If switching to a related app, WeBine is already in the strip at the end
+
+            // Add animation
+            document.getElementById('appHero').classList.add('fade-slide');
+            document.getElementById('appInfo').classList.add('fade-slide');
+            setTimeout(() => {
+                document.getElementById('appHero').classList.remove('fade-slide');
+                document.getElementById('appInfo').classList.remove('fade-slide');
+            }, 350);
+        }
+
+        // ============================================================
+        // DOWNLOAD BUTTON
+        // ============================================================
+        const downloadBtn = document.getElementById('downloadBtn');
+        const progressWrapper = document.getElementById('progressWrapper');
+        const progressBar = document.getElementById('progressBar');
+        let isDownloading = false;
+
+        downloadBtn.addEventListener('click', function(e) {
+            if (isDownloading) return;
+            if (!downloadUrl || downloadUrl === '#') {
+                alert('This app is not yet available for download.');
+                return;
+            }
+            isDownloading = true;
+
+            this.classList.remove('success');
+            this.classList.add('loading');
+            progressWrapper.classList.add('active');
+            progressBar.style.width = '0%';
+            this.querySelector('.btn-text').textContent = 'Redirecting…';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 8) + 3;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    progressBar.style.width = '100%';
+                    this.classList.remove('loading');
+                    this.classList.add('success');
+                    this.querySelector('.btn-text').textContent = '✓ Opening';
+
+                    window.open(downloadUrl, '_blank');
+
+                    setTimeout(() => {
+                        this.classList.remove('success');
+                        progressWrapper.classList.remove('active');
+                        progressBar.style.width = '0%';
+                        this.querySelector('.btn-text').textContent = `Download ${appsData[currentAppId].name}`;
+                        isDownloading = false;
+                    }, 4000);
+                } else {
+                    progressBar.style.width = progress + '%';
+                }
+            }, 200);
+        });
+
+        // ============================================================
+        // FORMSPREE REVIEW FORM
+        // ============================================================
+        const reviewForm = document.getElementById('reviewForm');
+        const formFeedback = document.getElementById('formFeedback');
+        const submitBtn = document.getElementById('submitReviewBtn');
+        const FORMSPREE_URL = 'https://formspree.io/f/mqeonboz';
+
+        reviewForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:8px;"></i> Sending…';
+
+            formFeedback.className = 'form-feedback';
+            formFeedback.textContent = '';
+            formFeedback.style.display = 'none';
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            // add current app context
+            data.app = appsData[currentAppId].name;
+
+            try {
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showFeedback(true, '✅ Thank you! Your review has been submitted successfully.');
+                    this.reset();
+                } else {
+                    const errData = await response.json();
+                    showFeedback(false, '❌ Something went wrong. Please try again. ' + (errData.error || ''));
+                }
+            } catch (err) {
+                showFeedback(false, '❌ Network error. Please check your connection and try again.');
+                console.error('Formspree error:', err);
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:8px;"></i> Submit Review';
+        });
+
+        function showFeedback(isSuccess, message) {
+            formFeedback.className = 'form-feedback ' + (isSuccess ? 'success' : 'error');
+            formFeedback.textContent = message;
+            formFeedback.style.display = 'block';
+            setTimeout(() => {
+                formFeedback.style.display = 'none';
+            }, 6000);
+        }
+
+        // ============================================================
+        // RATING STARS
+        // ============================================================
+        const ratingSelect = document.getElementById('ratingSelect');
+        ratingSelect.addEventListener('change', function() {
+            const val = parseInt(this.value);
+            const opts = this.options;
+            for (let i = 0; i < opts.length; i++) {
+                const num = parseInt(opts[i].value);
+                opts[i].textContent = '⭐'.repeat(num) + '☆'.repeat(5 - num) + ' ' + num;
+            }
+            this.value = val;
+        });
+        const opts = ratingSelect.options;
+        for (let i = 0; i < opts.length; i++) {
+            const num = parseInt(opts[i].value);
+            opts[i].textContent = '⭐'.repeat(num) + '☆'.repeat(5 - num) + ' ' + num;
+        }
+        ratingSelect.value = '5';
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        renderStrip('webine');
+        // Ensure WeBine is active
+        switchMainApp('webine');
+
+        console.log('📱 App Store ready — click any related app to swap!');
+    </script>
+
+</body>
+</html>
