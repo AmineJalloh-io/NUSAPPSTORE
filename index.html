@@ -666,7 +666,7 @@
         <section class="app-info" id="appInfo">
             <h3><i class="fas fa-info-circle" style="color:#1e7e8c;margin-right:6px;"></i> Description</h3>
             <p id="appDescription">
-                WeBine is the next‑gen social platform that connects you with people who share your vibe. 
+                WeBine is the next‑gen social platform that connects you with people who share your vibe.
                 Discover communities, share moments, and build your digital world — all in one intuitive app.
                 <br><br>
                 With real‑time messaging, curated feeds, and powerful privacy controls, WeBine makes every connection meaningful.
@@ -743,12 +743,14 @@
                 gradient: 'linear-gradient(145deg, #0b3b5c, #1e7e8c)',
                 subtitle: 'by <strong>WeBine Labs</strong> · Social & Networking',
                 rating: '4.8 <span style="color:#94a3b8;font-weight:400;">(9.2K reviews)</span>',
-                description: `WeBine is the next‑gen social platform that connects you with people who share your vibe. 
+                description: `WeBine is the next‑gen social platform that connects you with people who share your vibe.
                     Discover communities, share moments, and build your digital world — all in one intuitive app.
                     <br><br>
                     With real‑time messaging, curated feeds, and powerful privacy controls, WeBine makes every connection meaningful.`,
                 downloadLink: 'https://www.appcreator24.com/app814705-24jpuf',
-                features: ['Instant Messaging', 'Global Communities', 'Curated Feed', 'Privacy First', 'Live Rooms', 'Smart Connect']
+                features: ['Instant Messaging', 'Global Communities', 'Curated Feed', 'Privacy First', 'Live Rooms',
+                    'Smart Connect'
+                ]
             },
             directpayplus: {
                 id: 'directpayplus',
@@ -757,12 +759,14 @@
                 gradient: 'linear-gradient(145deg, #f093fb, #f5576c)',
                 subtitle: 'by <strong>DirectPay</strong> · Finance',
                 rating: '4.7 <span style="color:#94a3b8;font-weight:400;">(8.2K reviews)</span>',
-                description: `DirectPay+ is the leading app for making direct payments in Sierra Leone. 
+                description: `DirectPay+ is the leading app for making direct payments in Sierra Leone.
                     Fast, secure, and reliable — send and receive money instantly with just a few taps.
                     <br><br>
                     Perfect for everyday transactions, business payments, and peer-to-peer transfers.`,
                 downloadLink: 'https://www.appcreator24.com/app4066434-hmkuo4',
-                features: ['Instant Payments', 'Secure Transfers', 'QR Code Pay', 'Transaction History', 'Low Fees', '24/7 Support']
+                features: ['Instant Payments', 'Secure Transfers', 'QR Code Pay', 'Transaction History', 'Low Fees',
+                    '24/7 Support'
+                ]
             },
             directpayminus: {
                 id: 'directpayminus',
@@ -776,7 +780,9 @@
                     <br><br>
                     Enjoy zero hidden fees, instant confirmations, and a user-friendly interface.`,
                 downloadLink: 'https://www.appcreator24.com/app4072443-4tfm3x',
-                features: ['Cross-Provider', 'Mobile Money', 'Zero Hidden Fees', 'Instant Confirmations', 'Simple UI', 'Secure']
+                features: ['Cross-Provider', 'Mobile Money', 'Zero Hidden Fees', 'Instant Confirmations', 'Simple UI',
+                    'Secure'
+                ]
             },
             afripay: {
                 id: 'afripay',
@@ -789,7 +795,7 @@
                     Currently being rolled out — stay tuned for the full launch.
                     <br><br>
                     The app is not yet available. Try again in a few minutes.`,
-                downloadLink: 'https://www.appcreator24.com/app4072553-4njyla',
+                downloadLink: 'https://www.appcreator24.com/app4089264-negouq',
                 features: ['Cross-Border', 'Multi-Currency', 'Low Cost', 'Fast Transfers', 'Africa-Wide', 'Coming Soon']
             },
             magiceraser: {
@@ -942,7 +948,8 @@
                         this.classList.remove('success');
                         progressWrapper.classList.remove('active');
                         progressBar.style.width = '0%';
-                        this.querySelector('.btn-text').textContent = `Download ${appsData[currentAppId].name}`;
+                        this.querySelector('.btn-text').textContent =
+                            `Download ${appsData[currentAppId].name}`;
                         isDownloading = false;
                     }, 4000);
                 } else {
